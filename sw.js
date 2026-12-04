@@ -1,6 +1,6 @@
 // Earn It service worker: makes the app load offline and open instantly.
 // To publish an update, change VERSION (for example earnit-v2) so phones refresh their cache.
-const VERSION='earnit-v2';
+const VERSION='earnit-v3';
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
 const OPTIONAL=['https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(async c=>{await c.addAll(CORE);await Promise.allSettled(OPTIONAL.map(u=>c.add(new Request(u,{mode:'cors'}))))}).then(()=>self.skipWaiting()))});
